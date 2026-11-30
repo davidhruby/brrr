@@ -1,8 +1,8 @@
 use std::collections::HashMap;
 use std::hint::black_box;
 use criterion::{criterion_group, criterion_main, Criterion, Throughput};
-use brrr::{hashmap_upsert, parse_temperature_jon_version, split_semicolon_simd, FastHasherBuilder, hashmap_upsert_custom_hash_builder, hashmap_upsert_ideal_hash_builder};
-use brrr::app::{IdealHasherBuilder, MeasurementStats};
+use brrr::{hashmap_upsert, parse_temperature_jon_version, split_semicolon_simd, FastHasherBuilder, hashmap_upsert_custom_hash_builder, hashmap_upsert_ideal_hash_builder, IdealHasherBuilder};
+use brrr::app::MeasurementStats;
 
 fn bench_parse(c: &mut Criterion) {
     let mut group = c.benchmark_group("hashmap");

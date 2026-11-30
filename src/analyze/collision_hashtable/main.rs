@@ -4,7 +4,8 @@ use std::hint::black_box;
 use std::io::BufRead;
 use std::os::fd::AsRawFd;
 use std::str::from_utf8;
-use brrr::app::{StationTemperatureIterator, StationTable, key_words, StationName, hash_analyse, SLOTS, SLOT_BITS};
+use brrr::app::{StationTemperatureIterator, key_words, StationName, SLOTS, SLOT_BITS};
+use brrr::{hash_analyse, StationTableAnalyse};
 
 fn main() {
     find_first_word_constant();
@@ -167,7 +168,7 @@ fn calculate_the_extra_effort() {
     let mut processed_count: usize = 0;
     let mut total_extra_loops: usize = 0;
     let mut collisions = HashMap::<&[u8], usize>::new();
-    let mut stats = StationTable::new();
+    let mut stats = StationTableAnalyse::new();
     for (station_name, _) in StationTemperatureIterator::new(m_map) {
         let (word_1, word_2) = key_words(&station_name);
         let index = hash_analyse(word_1, word_2, 7u32, 0xA903_8A92_1825_F10D);

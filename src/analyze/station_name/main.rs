@@ -2,7 +2,8 @@ use std::collections::{BTreeMap, HashMap, HashSet};
 use std::fs::File;
 use std::io::BufRead;
 use std::os::fd::AsRawFd;
-use brrr::app::{IdealHasherBuilder, MeasurementStats, StationName, StationTemperatureIterator};
+use brrr::app::{MeasurementStats, StationName, StationTemperatureIterator};
+use brrr::IdealHasherBuilder;
 
 const KB: usize = 1024;
 const MACOS_PAGE_SIZE: usize = 16 * KB;

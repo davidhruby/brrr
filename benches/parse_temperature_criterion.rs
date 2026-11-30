@@ -1,7 +1,6 @@
 mod common;
 
-use brrr::app::parse_temperature;
-use brrr::{parse_f32, parse_temperature_jon_version};
+use brrr::{parse_f32, parse_temperature, parse_temperature_jon_version};
 use criterion::{criterion_group, criterion_main, BenchmarkId, Criterion, Throughput};
 use std::hint::black_box;
 use crate::common::generate_inputs;

@@ -1,0 +1,429 @@
+ Percent |	Source code & Disassembly of david for cycles:u (15165 samples, percent: local period)
+------------------------------------------------------------------------------------------------------
+         : 0     0x15690 <std::sys::backtrace::__rust_begin_short_backtrace::<david::main::{closure#0}::{closure#0}, core::result::Result<(), std::sync::mpsc::SendError<alloc::vec::Vec<(&[u8], david::MeasurementStats)>>>>>:
+    0.00 :   15690:        pushq   %rbp
+    0.00 :   15691:        pushq   %r15
+    0.00 :   15693:        pushq   %r14
+    0.00 :   15695:        pushq   %r13
+    0.00 :   15697:        pushq   %r12
+    0.00 :   15699:        pushq   %rbx
+    0.00 :   1569a:        subq    $0xc8, %rsp
+    0.00 :   156a1:        movq    0x10(%rsi), %rax
+    0.00 :   156a5:        movq    0x18(%rsi), %rbx
+    0.00 :   156a9:        movq    %rdi, 0x40(%rsp)
+    0.00 :   156ae:        movq    %rsi, 0x38(%rsp)
+    0.00 :   156b3:        movq    %rax, 0x8(%rsp)
+    0.00 :   156b8:        callq   0x28790 <<david::StationTable>::new>
+    0.00 :   156bd:        movq    %rdx, (%rsp)
+    0.00 :   156c1:        movq    0x8(%rsp), %rdi
+    0.00 :   156c6:        xorl    %r14d, %r14d
+    0.00 :   156c9:        movq    %rbx, %r10
+    0.00 :   156cc:        subq    $0x80, %r10
+    0.00 :   156d3:        movl    $0x0, %r9d
+    0.00 :   156d9:        movl    $0x0, %ebp
+    0.00 :   156de:        movq    %rax, %r15
+    0.00 :   156e1:        movq    %rbx, %r8
+    0.00 :   156e4:        cmovbq  %r14, %r10
+    0.00 :   156e8:        ja      0x15aa3 <std::sys::backtrace::__rust_begin_short_backtrace::<david::main::{closure#0}::{closure#0}, core::result::Result<(), std::sync::mpsc::SendError<alloc::vec::Vec<(&[u8], david::MeasurementStats)>>>>+0x413>
+    0.00 :   156ee:        cmpq    %r8, %rbp
+    0.00 :   156f1:        jae     0x15a51 <std::sys::backtrace::__rust_begin_short_backtrace::<david::main::{closure#0}::{closure#0}, core::result::Result<(), std::sync::mpsc::SendError<alloc::vec::Vec<(&[u8], david::MeasurementStats)>>>>+0x3c1>
+    0.00 :   156f7:        movabsq $0x4bf2d03583341075, %r10
+    0.00 :   15701:        movabsq $0xf000f0f00, %r11
+    0.00 :   1570b:        jmp     0x15730 <std::sys::backtrace::__rust_begin_short_backtrace::<david::main::{closure#0}::{closure#0}, core::result::Result<(), std::sync::mpsc::SendError<alloc::vec::Vec<(&[u8], david::MeasurementStats)>>>>+0xa0>
+    0.00 :   1570d:        nopl    (%rax)
+    0.00 :   15710:        addq    %rcx, 0x20(%r12)
+    0.00 :   15715:        incl    0x28(%r12)
+    0.00 :   1571a:        shrl    $0x3, %eax
+    0.00 :   1571d:        blsrq   %r14, %r14
+    0.00 :   15722:        leaq    0x4(%rdx,%rax), %rbp
+    0.00 :   15727:        cmpq    %r8, %rbp
+    0.00 :   1572a:        jae     0x15a51 <std::sys::backtrace::__rust_begin_short_backtrace::<david::main::{closure#0}::{closure#0}, core::result::Result<(), std::sync::mpsc::SendError<alloc::vec::Vec<(&[u8], david::MeasurementStats)>>>>+0x3c1>
+    0.00 :   15730:        testq   %r14, %r14
+    0.00 :   15733:        jne     0x1578d <std::sys::backtrace::__rust_begin_short_backtrace::<david::main::{closure#0}::{closure#0}, core::result::Result<(), std::sync::mpsc::SendError<alloc::vec::Vec<(&[u8], david::MeasurementStats)>>>>+0xfd>
+    0.00 :   15735:        leaq    0x40(%rbp), %rsi
+    0.00 :   15739:        cmpq    %r8, %rsi
+    0.00 :   1573c:        jbe     0x1576a <std::sys::backtrace::__rust_begin_short_backtrace::<david::main::{closure#0}::{closure#0}, core::result::Result<(), std::sync::mpsc::SendError<alloc::vec::Vec<(&[u8], david::MeasurementStats)>>>>+0xda>
+    0.00 :   1573e:        movq    %r8, %rax
+    0.00 :   15741:        subq    %rbp, %rax
+    0.00 :   15744:        movl    $0x40, %ecx
+    0.00 :   15749:        cmpq    $0x40, %rax
+    0.00 :   1574d:        cmovaeq %rcx, %rax
+    0.00 :   15751:        vpbroadcastb    %eax, %zmm0
+    0.00 :   15757:        vpcmpgtb        -0xf9a1(%rip), %zmm0, %k1  # 0x5dc0 <GCC_except_table589+0x60>
+    0.00 :   15761:        vmovdqu8        (%rdi,%rbp), %zmm0 {%k1} {z}
+    0.00 :   15768:        jmp     0x1577b <std::sys::backtrace::__rust_begin_short_backtrace::<david::main::{closure#0}::{closure#0}, core::result::Result<(), std::sync::mpsc::SendError<alloc::vec::Vec<(&[u8], david::MeasurementStats)>>>>+0xeb>
+    0.00 :   1576a:        cmpq    $-0x41, %rbp
+    0.00 :   1576e:        ja      0x15d64 <std::sys::backtrace::__rust_begin_short_backtrace::<david::main::{closure#0}::{closure#0}, core::result::Result<(), std::sync::mpsc::SendError<alloc::vec::Vec<(&[u8], david::MeasurementStats)>>>>+0x6d4>
+    0.00 :   15774:        vmovdqu64       (%rdi,%rbp), %zmm0
+    0.00 :   1577b:        vpcmpeqb        -0xfa05(%rip), %zmm0, %k0  # 0x5d80 <GCC_except_table589+0x20>
+    0.00 :   15785:        movq    %rbp, %r9
+    0.00 :   15788:        kmovq   %k0, %r14
+    0.00 :   1578d:        xorl    %r13d, %r13d
+    0.00 :   15790:        tzcntq  %r14, %r13
+    0.00 :   15795:        movq    %r8, %rdx
+    0.00 :   15798:        leaq    0x1(%r13,%r9), %rax
+    0.00 :   1579d:        addq    %r9, %r13
+    0.00 :   157a0:        leaq    0x1(%rdi,%r13), %rsi
+    0.00 :   157a5:        subq    %rax, %rdx
+    0.00 :   157a8:        cmpq    $0x7, %rdx
+    0.00 :   157ac:        jbe     0x157c0 <std::sys::backtrace::__rust_begin_short_backtrace::<david::main::{closure#0}::{closure#0}, core::result::Result<(), std::sync::mpsc::SendError<alloc::vec::Vec<(&[u8], david::MeasurementStats)>>>>+0x130>
+    0.00 :   157ae:        movq    (%rsi), %rdx
+    0.00 :   157b1:        jmp     0x15810 <std::sys::backtrace::__rust_begin_short_backtrace::<david::main::{closure#0}::{closure#0}, core::result::Result<(), std::sync::mpsc::SendError<alloc::vec::Vec<(&[u8], david::MeasurementStats)>>>>+0x180>
+    0.00 :   157b3:        nopw    %cs:(%rax,%rax)
+    0.00 :   157c0:        movq    0x4f271(%rip), %rax  # 0x64a38 <_DYNAMIC+0x1f8>
+    0.00 :   157c7:        leaq    0x48(%rsp), %rdi
+    0.00 :   157cc:        movq    %r14, 0x60(%rsp)
+    0.00 :   157d1:        movq    %r13, %r14
+    0.00 :   157d4:        movq    $0x0, 0x48(%rsp)
+    0.00 :   157dd:        movq    %r8, %rbx
+    0.00 :   157e0:        movq    %r9, %r12
+    0.00 :   157e3:        movq    %r10, %r13
+    0.00 :   157e6:        vzeroupper
+    0.00 :   157e9:        callq   *%rax
+    0.00 :   157eb:        movq    %r13, %r10
+    0.00 :   157ee:        movq    %r14, %r13
+    0.00 :   157f1:        movq    0x60(%rsp), %r14
+    0.00 :   157f6:        movq    0x8(%rsp), %rdi
+    0.00 :   157fb:        movq    0x48(%rsp), %rdx
+    0.00 :   15800:        movabsq $0xf000f0f00, %r11
+    0.00 :   1580a:        movq    %r12, %r9
+    0.00 :   1580d:        movq    %rbx, %r8
+    0.00 :   15810:        movq    %r13, %rbx
+    0.00 :   15813:        subq    %rbp, %rbx
+    0.00 :   15816:        movl    $0x20, %eax
+    0.00 :   1581b:        movq    %r8, %rsi
+    0.00 :   1581e:        subq    %rbp, %rsi
+    0.00 :   15821:        addq    %rdi, %rbp
+    0.00 :   15824:        movl    $0x0, %ecx
+    0.00 :   15829:        movq    %r13, 0x10(%rsp)
+    0.00 :   1582e:        subq    %rbx, %rax
+    0.00 :   15831:        cmovbq  %rcx, %rax
+    0.00 :   15835:        leaq    -0xa003(%rip), %rcx  # 0xb839 <david::KEY_MASK_BYTES>
+    0.00 :   1583c:        vmovdqu (%rax,%rcx), %ymm0
+    0.00 :   15841:        cmpq    $0x1f, %rsi
+    0.00 :   15845:        ja      0x15870 <std::sys::backtrace::__rust_begin_short_backtrace::<david::main::{closure#0}::{closure#0}, core::result::Result<(), std::sync::mpsc::SendError<alloc::vec::Vec<(&[u8], david::MeasurementStats)>>>>+0x1e0>
+    0.00 :   15847:        vpbroadcastb    %esi, %ymm1
+    0.00 :   1584d:        vpcmpnleub      -0xf798(%rip), %ymm1, %k1  # 0x60c0 <GCC_except_table589+0x360>
+    0.00 :   15858:        vmovdqu8        (%rbp), %ymm1 {%k1} {z}
+    0.00 :   1585f:        jmp     0x15875 <std::sys::backtrace::__rust_begin_short_backtrace::<david::main::{closure#0}::{closure#0}, core::result::Result<(), std::sync::mpsc::SendError<alloc::vec::Vec<(&[u8], david::MeasurementStats)>>>>+0x1e5>
+    0.00 :   15861:        nopw    %cs:(%rax,%rax)
+    0.00 :   15870:        vmovdqu (%rbp), %ymm1
+    0.00 :   15875:        vpand   %ymm0, %ymm1, %ymm2
+    0.00 :   15879:        vmovq   %xmm2, %r13
+    0.00 :   1587e:        xorq    %rbx, %r13
+    0.00 :   15881:        imulq   %r10, %r13
+    0.00 :   15885:        shrq    $0x32, %r13
+    0.00 :   15889:        cmpq    $0x21, %rbx
+    0.00 :   1588d:        jae     0x158c6 <std::sys::backtrace::__rust_begin_short_backtrace::<david::main::{closure#0}::{closure#0}, core::result::Result<(), std::sync::mpsc::SendError<alloc::vec::Vec<(&[u8], david::MeasurementStats)>>>>+0x236>
+    0.00 :   1588f:        nop
+    0.00 :   15890:        movl    %r13d, %eax
+    0.00 :   15893:        shll    $0x6, %eax
+    0.00 :   15896:        vmovdqa (%r15,%rax), %ymm0
+    0.00 :   1589c:        leaq    (%r15,%rax), %r12
+    0.00 :   158a0:        vpxor   %ymm2, %ymm0, %ymm1
+    0.00 :   158a4:        vptest  %ymm1, %ymm1
+    0.00 :   158a9:        je      0x159d0 <std::sys::backtrace::__rust_begin_short_backtrace::<david::main::{closure#0}::{closure#0}, core::result::Result<(), std::sync::mpsc::SendError<alloc::vec::Vec<(&[u8], david::MeasurementStats)>>>>+0x340>
+    0.00 :   158af:        vptest  %ymm0, %ymm0
+    0.00 :   158b4:        je      0x159b0 <std::sys::backtrace::__rust_begin_short_backtrace::<david::main::{closure#0}::{closure#0}, core::result::Result<(), std::sync::mpsc::SendError<alloc::vec::Vec<(&[u8], david::MeasurementStats)>>>>+0x320>
+    0.00 :   158ba:        incl    %r13d
+    0.00 :   158bd:        andl    $0x3fff, %r13d
+    0.00 :   158c4:        jmp     0x15890 <std::sys::backtrace::__rust_begin_short_backtrace::<david::main::{closure#0}::{closure#0}, core::result::Result<(), std::sync::mpsc::SendError<alloc::vec::Vec<(&[u8], david::MeasurementStats)>>>>+0x200>
+    0.00 :   158c6:        movq    %r8, 0x30(%rsp)
+    0.00 :   158cb:        movq    %r9, 0x28(%rsp)
+    0.00 :   158d0:        movq    %rdx, 0x20(%rsp)
+    0.00 :   158d5:        movq    %rsi, 0x18(%rsp)
+    0.00 :   158da:        vmovdqu %ymm2, 0x80(%rsp)
+    0.00 :   158e3:        nopw    %cs:(%rax,%rax)
+    0.00 :   158f0:        movq    %r13, %rax
+    0.00 :   158f3:        shlq    $0x6, %rax
+    0.00 :   158f7:        vmovdqa (%r15,%rax), %ymm1
+    0.00 :   158fd:        leaq    (%r15,%rax), %r12
+    0.00 :   15901:        vpxor   %ymm2, %ymm1, %ymm0
+    0.00 :   15905:        vptest  %ymm0, %ymm0
+    0.00 :   1590a:        jne     0x15990 <std::sys::backtrace::__rust_begin_short_backtrace::<david::main::{closure#0}::{closure#0}, core::result::Result<(), std::sync::mpsc::SendError<alloc::vec::Vec<(&[u8], david::MeasurementStats)>>>>+0x300>
+    0.00 :   15910:        cmpq    %rsi, %rbx
+    0.00 :   15913:        ja      0x15d94 <std::sys::backtrace::__rust_begin_short_backtrace::<david::main::{closure#0}::{closure#0}, core::result::Result<(), std::sync::mpsc::SendError<alloc::vec::Vec<(&[u8], david::MeasurementStats)>>>>+0x704>
+    0.00 :   15919:        movq    %r13, %rax
+    0.00 :   1591c:        shlq    $0x4, %rax
+    0.00 :   15920:        addq    (%rsp), %rax
+    0.00 :   15924:        cmpq    %rbx, 0x8(%rax)
+    0.00 :   15928:        jne     0x15990 <std::sys::backtrace::__rust_begin_short_backtrace::<david::main::{closure#0}::{closure#0}, core::result::Result<(), std::sync::mpsc::SendError<alloc::vec::Vec<(&[u8], david::MeasurementStats)>>>>+0x300>
+    0.00 :   1592a:        movq    (%rax), %rdi
+    0.00 :   1592d:        movq    0x4f10c(%rip), %rax  # 0x64a40 <_DYNAMIC+0x200>
+    0.00 :   15934:        movq    %rbp, %rsi
+    0.00 :   15937:        movq    %rbx, %rdx
+    0.00 :   1593a:        vmovdqu %ymm1, 0x60(%rsp)
+    0.00 :   15940:        vzeroupper
+    0.00 :   15943:        callq   *%rax
+    0.00 :   15945:        vmovdqu 0x60(%rsp), %ymm1
+    0.00 :   1594b:        vmovdqu 0x80(%rsp), %ymm2
+    0.00 :   15954:        movq    0x18(%rsp), %rsi
+    0.00 :   15959:        movq    0x20(%rsp), %rdx
+    0.00 :   1595e:        movq    0x28(%rsp), %r9
+    0.00 :   15963:        movq    0x8(%rsp), %rdi
+    0.00 :   15968:        movq    0x30(%rsp), %r8
+    0.00 :   1596d:        movabsq $0xf000f0f00, %r11
+    0.00 :   15977:        movabsq $0x4bf2d03583341075, %r10
+    0.00 :   15981:        testl   %eax, %eax
+    0.00 :   15983:        je      0x159d0 <std::sys::backtrace::__rust_begin_short_backtrace::<david::main::{closure#0}::{closure#0}, core::result::Result<(), std::sync::mpsc::SendError<alloc::vec::Vec<(&[u8], david::MeasurementStats)>>>>+0x340>
+    0.00 :   15985:        nopw    %cs:(%rax,%rax)
+    0.00 :   15990:        vptest  %ymm1, %ymm1
+    0.00 :   15995:        je      0x159b0 <std::sys::backtrace::__rust_begin_short_backtrace::<david::main::{closure#0}::{closure#0}, core::result::Result<(), std::sync::mpsc::SendError<alloc::vec::Vec<(&[u8], david::MeasurementStats)>>>>+0x320>
+    0.00 :   15997:        incl    %r13d
+    0.00 :   1599a:        andl    $0x3fff, %r13d
+    0.00 :   159a1:        jmp     0x158f0 <std::sys::backtrace::__rust_begin_short_backtrace::<david::main::{closure#0}::{closure#0}, core::result::Result<(), std::sync::mpsc::SendError<alloc::vec::Vec<(&[u8], david::MeasurementStats)>>>>+0x260>
+    0.00 :   159a6:        nopw    %cs:(%rax,%rax)
+    0.00 :   159b0:        vmovdqa %ymm2, (%r12)
+    0.00 :   159b6:        cmpq    %rsi, %rbx
+    0.00 :   159b9:        ja      0x15d4b <std::sys::backtrace::__rust_begin_short_backtrace::<david::main::{closure#0}::{closure#0}, core::result::Result<(), std::sync::mpsc::SendError<alloc::vec::Vec<(&[u8], david::MeasurementStats)>>>>+0x6bb>
+    0.00 :   159bf:        movq    (%rsp), %rax
+    0.00 :   159c3:        shlq    $0x4, %r13
+    0.00 :   159c7:        movq    %rbp, (%rax,%r13)
+    0.00 :   159cb:        movq    %rbx, 0x8(%rax,%r13)
+    0.00 :   159d0:        movq    %rdx, %rax
+    0.00 :   159d3:        notq    %rax
+    0.00 :   159d6:        movq    %rdx, %rbx
+    0.00 :   159d9:        movabsq $0xfffffff00, %rsi
+    0.00 :   159e3:        movq    %rax, %rdx
+    0.00 :   159e6:        shlq    $0x3b, %rdx
+    0.00 :   159ea:        andl    $0x10101000, %eax
+    0.00 :   159ef:        sarq    $0x3f, %rdx
+    0.00 :   159f3:        tzcntq  %rax, %rax
+    0.00 :   159f8:        movl    %edx, %ecx
+    0.00 :   159fa:        notl    %ecx
+    0.00 :   159fc:        orq     %rsi, %rcx
+    0.00 :   159ff:        movb    $0x1c, %sil
+    0.00 :   15a02:        andq    %rbx, %rcx
+    0.00 :   15a05:        subb    %al, %sil
+    0.00 :   15a08:        shlxq   %rsi, %rcx, %rcx
+    0.00 :   15a0d:        movl    $0xa20, %esi
+    0.00 :   15a12:        andq    %r11, %rcx
+    0.00 :   15a15:        imulq   $0x640a0001, %rcx, %rcx
+    0.00 :   15a1c:        bextrq  %rsi, %rcx, %rcx
+    0.00 :   15a21:        xorq    %rdx, %rcx
+    0.00 :   15a24:        subq    %rdx, %rcx
+    0.00 :   15a27:        movq    0x10(%rsp), %rdx
+    0.00 :   15a2c:        cmpw    %cx, 0x2c(%r12)
+    0.00 :   15a32:        jle     0x15a3a <std::sys::backtrace::__rust_begin_short_backtrace::<david::main::{closure#0}::{closure#0}, core::result::Result<(), std::sync::mpsc::SendError<alloc::vec::Vec<(&[u8], david::MeasurementStats)>>>>+0x3aa>
+    0.00 :   15a34:        movw    %cx, 0x2c(%r12)
+    0.00 :   15a3a:        cmpw    %cx, 0x2e(%r12)
+    0.00 :   15a40:        jge     0x15710 <std::sys::backtrace::__rust_begin_short_backtrace::<david::main::{closure#0}::{closure#0}, core::result::Result<(), std::sync::mpsc::SendError<alloc::vec::Vec<(&[u8], david::MeasurementStats)>>>>+0x80>
+    0.00 :   15a46:        movw    %cx, 0x2e(%r12)
+    0.00 :   15a4c:        jmp     0x15710 <std::sys::backtrace::__rust_begin_short_backtrace::<david::main::{closure#0}::{closure#0}, core::result::Result<(), std::sync::mpsc::SendError<alloc::vec::Vec<(&[u8], david::MeasurementStats)>>>>+0x80>
+    0.00 :   15a51:        movq    (%rsp), %rdx
+    0.00 :   15a55:        leaq    0x48(%rsp), %rdi
+    0.00 :   15a5a:        movq    %r15, %rsi
+    0.00 :   15a5d:        vzeroupper
+    0.00 :   15a60:        callq   0x284c0 <<david::StationTable>::into_entries>
+    0.00 :   15a65:        movq    0x38(%rsp), %rax
+    0.00 :   15a6a:        movq    (%rax), %rbx
+    0.00 :   15a6d:        movq    0x8(%rax), %r14
+    0.00 :   15a71:        movq    0x40(%rsp), %rdi
+    0.00 :   15a76:        leaq    0x48(%rsp), %rcx
+    0.00 :   15a7b:        movq    %rbx, %rsi
+    0.00 :   15a7e:        movq    %r14, %rdx
+    0.00 :   15a81:        callq   0x254f0 <<std::sync::mpmc::Sender<alloc::vec::Vec<(&[u8], david::MeasurementStats)>>>::send>
+    0.00 :   15a86:        movq    %rbx, %rdi
+    0.00 :   15a89:        movq    %r14, %rsi
+    0.00 :   15a8c:        callq   0x245a0 <<std::sync::mpmc::Sender<alloc::vec::Vec<(&[u8], david::MeasurementStats)>> as core::ops::drop::Drop>::drop>
+    0.00 :   15a91:        addq    $0xc8, %rsp
+    0.00 :   15a98:        popq    %rbx
+    0.00 :   15a99:        popq    %r12
+    0.00 :   15a9b:        popq    %r13
+    0.00 :   15a9d:        popq    %r14
+    0.00 :   15a9f:        popq    %r15
+    0.00 :   15aa1:        popq    %rbp
+    0.00 :   15aa2:        retq
+    0.00 :   15aa3:        vbroadcasti32x4 -0xf9cd(%rip), %zmm2  # 0x60e0 <GCC_except_table589+0x380>
+    0.00 :   15aad:        movabsq $0x4bf2d03583341075, %r11
+    0.00 :   15ab7:        xorl    %ebp, %ebp
+    0.00 :   15ab9:        xorl    %r9d, %r9d
+    0.00 :   15abc:        xorl    %r14d, %r14d
+    0.00 :   15abf:        jmp     0x15af0 <std::sys::backtrace::__rust_begin_short_backtrace::<david::main::{closure#0}::{closure#0}, core::result::Result<(), std::sync::mpsc::SendError<alloc::vec::Vec<(&[u8], david::MeasurementStats)>>>>+0x460>
+    0.00 :   15ac1:        nopw    %cs:(%rax,%rax)
+    0.00 :   15ad0:        addq    %rdx, 0x20(%r12)
+    3.32 :   15ad5:        incl    0x28(%r12)
+    0.02 :   15ada:        shrl    $0x3, %eax
+    0.00 :   15add:        blsrq   %r14, %r14
+    1.95 :   15ae2:        leaq    0x4(%rax,%rbx), %rbp
+    0.16 :   15ae7:        cmpq    %r10, %rbp
+    1.73 :   15aea:        jae     0x156ee <std::sys::backtrace::__rust_begin_short_backtrace::<david::main::{closure#0}::{closure#0}, core::result::Result<(), std::sync::mpsc::SendError<alloc::vec::Vec<(&[u8], david::MeasurementStats)>>>>+0x5e>
+    0.00 :   15af0:        leaq    (%rdi,%rbp), %rdx
+    0.00 :   15af4:        testq   %r14, %r14
+    3.42 :   15af7:        je      0x15b00 <std::sys::backtrace::__rust_begin_short_backtrace::<david::main::{closure#0}::{closure#0}, core::result::Result<(), std::sync::mpsc::SendError<alloc::vec::Vec<(&[u8], david::MeasurementStats)>>>>+0x470>
+    0.00 :   15af9:        vmovdqu (%rdx), %ymm0
+    0.33 :   15afd:        jmp     0x15b14 <std::sys::backtrace::__rust_begin_short_backtrace::<david::main::{closure#0}::{closure#0}, core::result::Result<(), std::sync::mpsc::SendError<alloc::vec::Vec<(&[u8], david::MeasurementStats)>>>>+0x484>
+    0.00 :   15aff:        nop
+    0.00 :   15b00:        vmovdqu64       (%rdx), %zmm0
+    1.51 :   15b06:        movq    %rbp, %r9
+    0.00 :   15b09:        vpcmpeqb        %zmm2, %zmm0, %k0
+    0.36 :   15b0f:        kmovq   %k0, %r14
+    0.07 :   15b14:        xorl    %ebx, %ebx
+    1.32 :   15b16:        tzcntq  %r14, %rbx
+    1.29 :   15b1b:        leaq    -0xa2a9(%rip), %rax  # 0xb879 <david::KEY_MASK_WINDOWS>
+    0.00 :   15b22:        movq    %r8, %rsi
+    2.14 :   15b25:        subq    %rbp, %rsi
+    0.00 :   15b28:        addq    %r9, %rbx
+    2.43 :   15b2b:        movq    %rbx, %r13
+    2.80 :   15b2e:        subq    %rbp, %r13
+    0.00 :   15b31:        movq    0x1(%rdi,%rbx), %rcx
+    4.37 :   15b36:        subq    %r13, %rax
+    0.20 :   15b39:        vpand   0x80(%rax), %ymm0, %ymm3
+    3.69 :   15b41:        vmovq   %xmm3, %rbp
+    1.19 :   15b46:        xorq    %r13, %rbp
+    3.58 :   15b49:        imulq   %r11, %rbp
+    4.88 :   15b4d:        shrq    $0x32, %rbp
+    4.50 :   15b51:        cmpq    $0x21, %r13
+    0.33 :   15b55:        jae     0x15b93 <std::sys::backtrace::__rust_begin_short_backtrace::<david::main::{closure#0}::{closure#0}, core::result::Result<(), std::sync::mpsc::SendError<alloc::vec::Vec<(&[u8], david::MeasurementStats)>>>>+0x503>
+    0.00 :   15b57:        nopw    (%rax,%rax)
+    0.35 :   15b60:        movl    %ebp, %eax
+    1.06 :   15b62:        shll    $0x6, %eax
+    0.00 :   15b65:        vmovdqa (%r15,%rax), %ymm0
+   10.48 :   15b6b:        leaq    (%r15,%rax), %r12
+    0.11 :   15b6f:        vpxor   %ymm3, %ymm0, %ymm1
+    3.78 :   15b73:        vptest  %ymm1, %ymm1
+   11.87 :   15b78:        je      0x15cb0 <std::sys::backtrace::__rust_begin_short_backtrace::<david::main::{closure#0}::{closure#0}, core::result::Result<(), std::sync::mpsc::SendError<alloc::vec::Vec<(&[u8], david::MeasurementStats)>>>>+0x620>
+    0.00 :   15b7e:        vptest  %ymm0, %ymm0
+    0.00 :   15b83:        je      0x15c90 <std::sys::backtrace::__rust_begin_short_backtrace::<david::main::{closure#0}::{closure#0}, core::result::Result<(), std::sync::mpsc::SendError<alloc::vec::Vec<(&[u8], david::MeasurementStats)>>>>+0x600>
+    0.00 :   15b89:        incl    %ebp
+    0.00 :   15b8b:        andl    $0x3fff, %ebp
+    0.00 :   15b91:        jmp     0x15b60 <std::sys::backtrace::__rust_begin_short_backtrace::<david::main::{closure#0}::{closure#0}, core::result::Result<(), std::sync::mpsc::SendError<alloc::vec::Vec<(&[u8], david::MeasurementStats)>>>>+0x4d0>
+    0.00 :   15b93:        movq    %r8, 0x30(%rsp)
+    0.00 :   15b98:        movq    %r9, 0x28(%rsp)
+    0.00 :   15b9d:        movq    %r10, 0x20(%rsp)
+    0.00 :   15ba2:        movq    %rcx, 0x18(%rsp)
+    0.00 :   15ba7:        movq    %rdx, 0x10(%rsp)
+    0.00 :   15bac:        movq    %rsi, 0x80(%rsp)
+    0.00 :   15bb4:        vmovdqu %ymm3, 0xa0(%rsp)
+    0.00 :   15bbd:        nopl    (%rax)
+    0.00 :   15bc0:        movq    %rbp, %rax
+    0.00 :   15bc3:        shlq    $0x6, %rax
+    0.00 :   15bc7:        vmovdqa (%r15,%rax), %ymm1
+    0.00 :   15bcd:        leaq    (%r15,%rax), %r12
+    0.00 :   15bd1:        vpxor   %ymm3, %ymm1, %ymm0
+    0.00 :   15bd5:        vptest  %ymm0, %ymm0
+    0.00 :   15bda:        jne     0x15c70 <std::sys::backtrace::__rust_begin_short_backtrace::<david::main::{closure#0}::{closure#0}, core::result::Result<(), std::sync::mpsc::SendError<alloc::vec::Vec<(&[u8], david::MeasurementStats)>>>>+0x5e0>
+    0.00 :   15be0:        cmpq    %rsi, %r13
+    0.00 :   15be3:        ja      0x15d7b <std::sys::backtrace::__rust_begin_short_backtrace::<david::main::{closure#0}::{closure#0}, core::result::Result<(), std::sync::mpsc::SendError<alloc::vec::Vec<(&[u8], david::MeasurementStats)>>>>+0x6eb>
+    0.00 :   15be9:        movq    %rbp, %rax
+    0.00 :   15bec:        shlq    $0x4, %rax
+    0.00 :   15bf0:        addq    (%rsp), %rax
+    0.00 :   15bf4:        cmpq    %r13, 0x8(%rax)
+    0.00 :   15bf8:        jne     0x15c70 <std::sys::backtrace::__rust_begin_short_backtrace::<david::main::{closure#0}::{closure#0}, core::result::Result<(), std::sync::mpsc::SendError<alloc::vec::Vec<(&[u8], david::MeasurementStats)>>>>+0x5e0>
+    0.00 :   15bfa:        movq    (%rax), %rdi
+    0.00 :   15bfd:        movq    0x10(%rsp), %rsi
+    0.00 :   15c02:        movq    0x4ee37(%rip), %rax  # 0x64a40 <_DYNAMIC+0x200>
+    0.00 :   15c09:        movq    %r13, %rdx
+    0.00 :   15c0c:        vmovdqu %ymm1, 0x60(%rsp)
+    0.00 :   15c12:        vzeroupper
+    0.00 :   15c15:        callq   *%rax
+    0.00 :   15c17:        vmovdqu 0x60(%rsp), %ymm1
+    0.00 :   15c1d:        vmovdqu 0xa0(%rsp), %ymm3
+    0.00 :   15c26:        vbroadcasti32x4 -0xfb50(%rip), %zmm2  # 0x60e0 <GCC_except_table589+0x380>
+    0.00 :   15c30:        movq    0x80(%rsp), %rsi
+    0.00 :   15c38:        movq    0x10(%rsp), %rdx
+    0.00 :   15c3d:        movq    0x18(%rsp), %rcx
+    0.00 :   15c42:        movq    0x20(%rsp), %r10
+    0.00 :   15c47:        movq    0x28(%rsp), %r9
+    0.00 :   15c4c:        movq    0x8(%rsp), %rdi
+    0.00 :   15c51:        movq    0x30(%rsp), %r8
+    0.00 :   15c56:        movabsq $0x4bf2d03583341075, %r11
+    0.00 :   15c60:        testl   %eax, %eax
+    0.00 :   15c62:        je      0x15cb0 <std::sys::backtrace::__rust_begin_short_backtrace::<david::main::{closure#0}::{closure#0}, core::result::Result<(), std::sync::mpsc::SendError<alloc::vec::Vec<(&[u8], david::MeasurementStats)>>>>+0x620>
+    0.00 :   15c64:        nopw    %cs:(%rax,%rax)
+    0.00 :   15c70:        vptest  %ymm1, %ymm1
+    0.00 :   15c75:        je      0x15c90 <std::sys::backtrace::__rust_begin_short_backtrace::<david::main::{closure#0}::{closure#0}, core::result::Result<(), std::sync::mpsc::SendError<alloc::vec::Vec<(&[u8], david::MeasurementStats)>>>>+0x600>
+    0.00 :   15c77:        incl    %ebp
+    0.00 :   15c79:        andl    $0x3fff, %ebp
+    0.00 :   15c7f:        jmp     0x15bc0 <std::sys::backtrace::__rust_begin_short_backtrace::<david::main::{closure#0}::{closure#0}, core::result::Result<(), std::sync::mpsc::SendError<alloc::vec::Vec<(&[u8], david::MeasurementStats)>>>>+0x530>
+    0.00 :   15c84:        nopw    %cs:(%rax,%rax)
+    0.00 :   15c90:        vmovdqa %ymm3, (%r12)
+    0.00 :   15c96:        cmpq    %rsi, %r13
+    0.00 :   15c99:        ja      0x15d32 <std::sys::backtrace::__rust_begin_short_backtrace::<david::main::{closure#0}::{closure#0}, core::result::Result<(), std::sync::mpsc::SendError<alloc::vec::Vec<(&[u8], david::MeasurementStats)>>>>+0x6a2>
+    0.00 :   15c9f:        movq    (%rsp), %rax
+    0.00 :   15ca3:        shlq    $0x4, %rbp
+    0.00 :   15ca7:        movq    %rdx, (%rax,%rbp)
+    0.00 :   15cab:        movq    %r13, 0x8(%rax,%rbp)
+    9.18 :   15cb0:        movq    %rcx, %r13
+    0.01 :   15cb3:        notq    %rcx
+    0.00 :   15cb6:        movabsq $0xfffffff00, %rsi
+    0.86 :   15cc0:        movl    %ecx, %eax
+    0.03 :   15cc2:        shlq    $0x3b, %rcx
+    1.12 :   15cc6:        andl    $0x10101000, %eax
+    1.51 :   15ccb:        sarq    $0x3f, %rcx
+    0.00 :   15ccf:        tzcntq  %rax, %rax
+    3.36 :   15cd4:        movl    %ecx, %edx
+    0.00 :   15cd6:        notl    %edx
+    0.00 :   15cd8:        orq     %rsi, %rdx
+    0.00 :   15cdb:        movb    $0x1c, %sil
+    0.88 :   15cde:        andq    %r13, %rdx
+    1.19 :   15ce1:        subb    %al, %sil
+    0.00 :   15ce4:        movabsq $0xf000f0f00, %r13
+    1.53 :   15cee:        shlxq   %rsi, %rdx, %rdx
+    0.00 :   15cf3:        movl    $0xa20, %esi
+    3.25 :   15cf8:        andq    %r13, %rdx
+    0.00 :   15cfb:        imulq   $0x640a0001, %rdx, %rdx
+    0.00 :   15d02:        bextrq  %rsi, %rdx, %rdx
+    1.93 :   15d07:        xorq    %rcx, %rdx
+    0.11 :   15d0a:        subq    %rcx, %rdx
+    0.00 :   15d0d:        cmpw    %dx, 0x2c(%r12)
+    1.78 :   15d13:        jle     0x15d1b <std::sys::backtrace::__rust_begin_short_backtrace::<david::main::{closure#0}::{closure#0}, core::result::Result<(), std::sync::mpsc::SendError<alloc::vec::Vec<(&[u8], david::MeasurementStats)>>>>+0x68b>
+    0.00 :   15d15:        movw    %dx, 0x2c(%r12)
+    0.00 :   15d1b:        cmpw    %dx, 0x2e(%r12)
+    0.01 :   15d21:        jge     0x15ad0 <std::sys::backtrace::__rust_begin_short_backtrace::<david::main::{closure#0}::{closure#0}, core::result::Result<(), std::sync::mpsc::SendError<alloc::vec::Vec<(&[u8], david::MeasurementStats)>>>>+0x440>
+    0.00 :   15d27:        movw    %dx, 0x2e(%r12)
+    0.00 :   15d2d:        jmp     0x15ad0 <std::sys::backtrace::__rust_begin_short_backtrace::<david::main::{closure#0}::{closure#0}, core::result::Result<(), std::sync::mpsc::SendError<alloc::vec::Vec<(&[u8], david::MeasurementStats)>>>>+0x440>
+    0.00 :   15d32:        leaq    0x4cf6f(%rip), %rcx  # 0x62ca8 <__frame_dummy_init_array_entry+0x860>
+    0.00 :   15d39:        movq    %rsi, %rdx
+    0.00 :   15d3c:        xorl    %edi, %edi
+    0.00 :   15d3e:        movq    %r13, %rsi
+    0.00 :   15d41:        vzeroupper
+    0.00 :   15d44:        callq   0x18e50 <core::slice::index::slice_index_fail>
+    0.00 :   15d49:        jmp     0x15dab <std::sys::backtrace::__rust_begin_short_backtrace::<david::main::{closure#0}::{closure#0}, core::result::Result<(), std::sync::mpsc::SendError<alloc::vec::Vec<(&[u8], david::MeasurementStats)>>>>+0x71b>
+    0.00 :   15d4b:        leaq    0x4cf56(%rip), %rcx  # 0x62ca8 <__frame_dummy_init_array_entry+0x860>
+    0.00 :   15d52:        movq    %rsi, %rdx
+    0.00 :   15d55:        xorl    %edi, %edi
+    0.00 :   15d57:        movq    %rbx, %rsi
+    0.00 :   15d5a:        vzeroupper
+    0.00 :   15d5d:        callq   0x18e50 <core::slice::index::slice_index_fail>
+    0.00 :   15d62:        jmp     0x15dab <std::sys::backtrace::__rust_begin_short_backtrace::<david::main::{closure#0}::{closure#0}, core::result::Result<(), std::sync::mpsc::SendError<alloc::vec::Vec<(&[u8], david::MeasurementStats)>>>>+0x71b>
+    0.00 :   15d64:        leaq    0x4c785(%rip), %rcx  # 0x624f0 <__frame_dummy_init_array_entry+0xa8>
+    0.00 :   15d6b:        movq    %rbp, %rdi
+    0.00 :   15d6e:        movq    %r8, %rdx
+    0.00 :   15d71:        vzeroupper
+    0.00 :   15d74:        callq   0x18e50 <core::slice::index::slice_index_fail>
+    0.00 :   15d79:        jmp     0x15dab <std::sys::backtrace::__rust_begin_short_backtrace::<david::main::{closure#0}::{closure#0}, core::result::Result<(), std::sync::mpsc::SendError<alloc::vec::Vec<(&[u8], david::MeasurementStats)>>>>+0x71b>
+    0.00 :   15d7b:        leaq    0x4cf26(%rip), %rcx  # 0x62ca8 <__frame_dummy_init_array_entry+0x860>
+    0.00 :   15d82:        movq    %rsi, %rdx
+    0.00 :   15d85:        xorl    %edi, %edi
+    0.00 :   15d87:        movq    %r13, %rsi
+    0.00 :   15d8a:        vzeroupper
+    0.00 :   15d8d:        callq   0x18e50 <core::slice::index::slice_index_fail>
+    0.00 :   15d92:        jmp     0x15dab <std::sys::backtrace::__rust_begin_short_backtrace::<david::main::{closure#0}::{closure#0}, core::result::Result<(), std::sync::mpsc::SendError<alloc::vec::Vec<(&[u8], david::MeasurementStats)>>>>+0x71b>
+    0.00 :   15d94:        leaq    0x4cf0d(%rip), %rcx  # 0x62ca8 <__frame_dummy_init_array_entry+0x860>
+    0.00 :   15d9b:        movq    %rsi, %rdx
+    0.00 :   15d9e:        xorl    %edi, %edi
+    0.00 :   15da0:        movq    %rbx, %rsi
+    0.00 :   15da3:        vzeroupper
+    0.00 :   15da6:        callq   0x18e50 <core::slice::index::slice_index_fail>
+    0.00 :   15dab:        ud2
+    0.00 :   15dad:        jmp     0x15daf <std::sys::backtrace::__rust_begin_short_backtrace::<david::main::{closure#0}::{closure#0}, core::result::Result<(), std::sync::mpsc::SendError<alloc::vec::Vec<(&[u8], david::MeasurementStats)>>>>+0x71f>
+    0.00 :   15daf:        movq    %rax, %rbx
+    0.00 :   15db2:        jmp     0x15dd3 <std::sys::backtrace::__rust_begin_short_backtrace::<david::main::{closure#0}::{closure#0}, core::result::Result<(), std::sync::mpsc::SendError<alloc::vec::Vec<(&[u8], david::MeasurementStats)>>>>+0x743>
+    0.00 :   15db4:        jmp     0x15dbc <std::sys::backtrace::__rust_begin_short_backtrace::<david::main::{closure#0}::{closure#0}, core::result::Result<(), std::sync::mpsc::SendError<alloc::vec::Vec<(&[u8], david::MeasurementStats)>>>>+0x72c>
+    0.00 :   15db6:        jmp     0x15dbc <std::sys::backtrace::__rust_begin_short_backtrace::<david::main::{closure#0}::{closure#0}, core::result::Result<(), std::sync::mpsc::SendError<alloc::vec::Vec<(&[u8], david::MeasurementStats)>>>>+0x72c>
+    0.00 :   15db8:        jmp     0x15dbc <std::sys::backtrace::__rust_begin_short_backtrace::<david::main::{closure#0}::{closure#0}, core::result::Result<(), std::sync::mpsc::SendError<alloc::vec::Vec<(&[u8], david::MeasurementStats)>>>>+0x72c>
+    0.00 :   15dba:        jmp     0x15dbc <std::sys::backtrace::__rust_begin_short_backtrace::<david::main::{closure#0}::{closure#0}, core::result::Result<(), std::sync::mpsc::SendError<alloc::vec::Vec<(&[u8], david::MeasurementStats)>>>>+0x72c>
+    0.00 :   15dbc:        movq    0x4ec85(%rip), %r14  # 0x64a48 <_DYNAMIC+0x208>
+    0.00 :   15dc3:        movq    %r15, %rdi
+    0.00 :   15dc6:        movq    %rax, %rbx
+    0.00 :   15dc9:        callq   *%r14
+    0.00 :   15dcc:        movq    (%rsp), %rdi
+    0.00 :   15dd0:        callq   *%r14
+    0.00 :   15dd3:        movq    0x38(%rsp), %rax
+    0.00 :   15dd8:        movq    (%rax), %rdi
+    0.00 :   15ddb:        movq    0x8(%rax), %rsi
+    0.00 :   15ddf:        callq   0x245a0 <<std::sync::mpmc::Sender<alloc::vec::Vec<(&[u8], david::MeasurementStats)>> as core::ops::drop::Drop>::drop>
+    0.00 :   15de4:        movq    %rbx, %rdi
+    0.00 :   15de7:        callq   0x613f0 <_fini+0x3c>
+    0.00 :   15dec:        callq   0x1a8f3 <core::panicking::panic_in_cleanup>

@@ -12,9 +12,10 @@ use std::iter;
 use libc::size_t;
 use std::simd::{u8x16, u8x32, u8x64};
 use std::simd::prelude::SimdPartialEq;
-use crate::app::{IdealHasherBuilder, MeasurementStats};
+use crate::app::{positive_or_negative, MeasurementStats, dot_index, SLOT_BITS, StationName, key, key_hash_words, SLOT_MASK, Slot, SLOTS, HugePageAligned};
 
 pub fn parse_f32(temperature: &[u8]) -> f32 {
+    // SAFETY: a temperature of the file is ASCII ('-', digits and '.'), so valid UTF-8
     unsafe { str::from_utf8_unchecked(temperature).parse().unwrap() }
 }
 
@@ -165,10 +166,12 @@ pub fn split_semicolon_simd_from_data<'a>(data: &'a [u8], start: usize, line: &'
 
 pub fn next_line_jon_version<'a>(map: &'a [u8], at: &mut usize) -> Option<&'a [u8]> {
     let rest = &map[*at..];
+    // SAFETY: the pointer and the length of rest, memchr reads at most rest.len() bytes from it
     let next_new_line = unsafe { libc::memchr(rest.as_ptr() as *const c_void, b'\n' as c_int, rest.len() as size_t) };
     if next_new_line.is_null() {
         None
     } else {
+        // SAFETY: memchr found the '\n' in rest, so the pointer is in the same slice, not before it
         let line_len = unsafe { (next_new_line as *const u8).offset_from_unsigned(rest.as_ptr()) };
         // line_len is count wihthout \n therefore +1 in the end
         *at += line_len + 1;
@@ -434,38 +437,277 @@ impl Hasher for FastHasher {
         }
     }
 }
+pub fn parse_temperature(temperature: &[u8]) -> i16 {
+    let is_negative = (temperature[0] == b'-') as usize;
+    let digits = &temperature[is_negative..];
+    let len = digits.len();
 
-// #[test]
-// fn collisions_fast_hasher() {
-//     use std::collections::{HashMap, HashSet};
-//     use std::hash::BuildHasher;
-//     use std::fs::File;
-//     use crate::app::{MMapHelper, StationTemperatureIterator};
-//
-//     let file = File::open("input/1B_measurements.txt").unwrap();
-//     let file_len: usize = file.metadata().unwrap().len() as usize;
-//     // let m_m_helper = MMapHelper::new(&file, file_len);
-//     // let map = m_m_helper.as_slice();
-//
-//     // FIXME tohle je problem. cely vektor zabere strasne mista. je potreba delat spodni cast postupne misto pouzivani cele pameti
-//     let stations = StationTemperatureIterator::new(map)
-//         .map(|(station, _)| station.as_bytes())
-//         .collect::<Vec<&[u8]>>();
-//
-//     // FIXME => mam napad ze kdyz zvednu slots tak bude mene kolizi (nejlepe zadne) a pak to bude super rychle jen to musi vlezt do SIMD
-//     // FIXME => tohle chces hlavne udelat pro klasickou HashMap => tady zacit!
-//     // with_capacity(10_000) gives 16_384 slots (a power of two)
-//     let slots = 16_384u64;
-//     let hashes: Vec<u64> = stations.iter().map(|name| FastHasherBuilder.hash_one(name)).collect();
-//
-//     let distinct = |f: &dyn Fn(u64) -> u64| hashes.iter().map(|&h| f(h)).collect::<HashSet<_>>().len();
-//     println!("names:            {}", stations.len());
-//     println!("distinct hashes:  {}", distinct(&|h| h));
-//     println!("distinct slots:   {}", distinct(&|h| h & (slots - 1)));
-//     println!("distinct tags:    {} of 128", distinct(&|h| h >> 57));
-//
-//     // the biggest group of names with the same hash
-//     let mut groups: HashMap<u64, usize> = HashMap::new();
-//     for &h in &hashes { *groups.entry(h).or_default() += 1; }
-//     println!("largest group:    {}", groups.values().max().unwrap());
-// }
+    let tenths = (digits[len - 1] - b'0') as i16;
+    let ones = (digits[len - 3] - b'0') as i16;
+    let tens = (digits[0] - b'0') as i16 * (len == 4) as i16;
+
+    let value = tens * 100 + ones * 10 + tenths;
+    // is_negative has 0 or 1 value therefore 1 - (2 * 0) = 1, 1 - (2 * 1) = -1
+    value * (1 - (2 * is_negative as i16))
+}
+
+
+
+#[inline(always)]
+pub fn parse_temperature_swar(input: &[u8]) -> i16 {
+    let word = if input.len() >= 8 {
+        u64::from_le_bytes(input[..8].try_into().unwrap())
+    } else {
+        let mut helper_array = [0u8; 8];
+        helper_array[..input.len()].copy_from_slice(input);
+        u64::from_le_bytes(helper_array)
+    };
+    let dot_index =  (!word & 0x1010_1000).trailing_zeros() / 8;
+    let sign =  ((!word << 59) as i64) >> 63;
+    let without_sign = word & !((sign as u64) & 0xFF);
+    let aligned = without_sign << (8 * (3 - dot_index));
+    let digits = aligned & 0x0F_000F_0F00;
+    let value = (digits.wrapping_mul(0x640A_0001) >> 32) & 0x3FF;
+    ((value as i64 ^ sign) - sign) as i16
+}
+
+#[inline(always)]
+pub fn parse_temperature_swar_full_version(input: &[u8]) -> i32 {
+    const MASKS: [u64; 2] = [
+        0x00FF_FFFF, // len 4 so mask index 4 so 5th index is ;
+        0xFFFF_FFFF, // len 4 so mask index 5 as it's full number there
+    ];
+
+    let positive_or_negative = positive_or_negative(input);
+    let shift = (positive_or_negative & 1) as usize;
+    let without_sign = u64::from_le_bytes(input[shift..shift + 8].try_into().unwrap());
+    let dot_index = dot_index(input) as usize;
+    let mask_index = dot_index - shift - 1;
+    let bound_safe_mask_index = mask_index & 1;
+    let masked = without_sign & MASKS[bound_safe_mask_index];
+    let align_shift = 8 * (1 - bound_safe_mask_index);
+    let align = masked << align_shift;
+    let dot_to_zero = align &  0xFF00_FFFF;
+    let from_text_to_numbers = dot_to_zero & 0x0F00_0F0F;
+    let unsigned_result = (from_text_to_numbers.wrapping_mul(0x640A_0001) >> 24) & 0x3FF;
+    let signed_result = unsigned_result as i32 * (1 - (2 * shift as i32));
+    signed_result
+}
+
+#[cfg(test)]
+mod parse_temperature_test {
+    use crate::{parse_temperature, parse_temperature_swar, parse_temperature_swar_full_version};
+
+    #[test]
+    fn parse_temperature_test() {
+        assert_eq!(parse_temperature(b"99.9"), 999);
+        assert_eq!(parse_temperature(b"2.5"), 25);
+        assert_eq!(parse_temperature(b"0.1"), 1);
+        assert_eq!(parse_temperature(b"0.0"), 0);
+        assert_eq!(parse_temperature(b"-0.1"), -1);
+        assert_eq!(parse_temperature(b"-2.5"), -25);
+        assert_eq!(parse_temperature(b"-99.9"), -999);
+    }
+
+    #[test]
+    fn parse_temperature_swar_test() {
+        assert_eq!(parse_temperature_swar("0.0;abcd".as_bytes()), 0);
+        assert_eq!(parse_temperature_swar("0.1;abcd".as_bytes()), 1);
+        assert_eq!(parse_temperature_swar("0.2;abcd".as_bytes()), 2);
+        assert_eq!(parse_temperature_swar("1.0;abcd".as_bytes()), 10);
+        assert_eq!(parse_temperature_swar("99.9;abcd".as_bytes()), 999);
+
+        assert_eq!(parse_temperature_swar("-0.1;abcd".as_bytes()), -1);
+        assert_eq!(parse_temperature_swar("-0.2;abcd".as_bytes()), -2);
+        assert_eq!(parse_temperature_swar("-1.0;abcd".as_bytes()), -10);
+        assert_eq!(parse_temperature_swar("-99.9;abcd".as_bytes()), -999);
+
+        assert_eq!(parse_temperature_swar(b"-12.3\n"), -123);
+        assert_eq!(parse_temperature_swar(b"1.5\n"), 15);
+        assert_eq!(parse_temperature_swar(b"1.5"), 15);
+
+        assert_eq!(parse_temperature_swar_full_version("0.0;abcd".as_bytes()), 0);
+        assert_eq!(parse_temperature_swar_full_version("0.1;abcd".as_bytes()), 1);
+        assert_eq!(parse_temperature_swar_full_version("0.2;abcd".as_bytes()), 2);
+        assert_eq!(parse_temperature_swar_full_version("1.0;abcd".as_bytes()), 10);
+        assert_eq!(parse_temperature_swar_full_version("99.9;abcd".as_bytes()), 999);
+
+        assert_eq!(parse_temperature_swar_full_version("-0.1;abcd".as_bytes()), -1);
+        assert_eq!(parse_temperature_swar_full_version("-0.2;abcd".as_bytes()), -2);
+        assert_eq!(parse_temperature_swar_full_version("-1.0;abcd".as_bytes()), -10);
+        assert_eq!(parse_temperature_swar_full_version("-99.9;abcd".as_bytes()), -999);
+    }
+
+    #[test]
+    fn parse_temperature_swar_all_values_test() {
+        for tenths in -999i16..=999 {
+            let sign = if tenths < 0 { "-" } else { "" };
+            let text = format!("{}{}.{}\nAbcdefgh", sign, tenths.abs() / 10, tenths.abs() % 10);
+            let temperature = &text.as_bytes()[..text.find('\n').unwrap()];
+            assert_eq!(parse_temperature(temperature), tenths, "{}", text);
+            assert_eq!(parse_temperature_swar(text.as_bytes()), tenths, "{}", text);
+        }
+    }
+}
+
+pub struct IdealHasherBuilder;
+pub struct IdealHasher(u64);
+
+impl BuildHasher for IdealHasherBuilder {
+    type Hasher = IdealHasher;
+
+    fn build_hasher(&self) -> Self::Hasher {
+        IdealHasher(0x243F_6A88_85A3_08D3)
+    }
+}
+
+impl IdealHasher {
+    const K: u64 = 0x9E37_79B9_7F4A_7C15;
+
+    fn folded_multiply(a: u64, b: u64) -> u64 {
+        let m = a as u128 * b as u128;
+        (m >> 64) as u64 ^ m as u64
+    }
+
+    fn read_u64(bytes: &[u8]) -> u64 {
+        u64::from_le_bytes(bytes[..8].try_into().unwrap())
+    }
+}
+
+impl Hasher for IdealHasher {
+    fn finish(&self) -> u64 {
+        // final mix, so that the top bits (hashbrown's tag) depend on everything
+        Self::folded_multiply(self.0, Self::K)
+    }
+
+    // Hash for [u8] writes the length first; mix it in cheaply instead of as a whole block
+    fn write_usize(&mut self, len: usize) {
+        self.0 ^= len as u64;
+    }
+
+    fn write(&mut self, bytes: &[u8]) {
+        let len = bytes.len();
+        let (a, b) = if len >= 8 {
+            // first 8 and last 8 bytes, they overlap for names of 8 – 15 bytes
+            let mut a = Self::read_u64(bytes);
+            let b = Self::read_u64(&bytes[len - 8..]);
+            // the middle of names longer than 16 bytes (rare)
+            let mut i = 8;
+            while i + 8 < len - 8 {
+                a = Self::folded_multiply(a ^ Self::read_u64(&bytes[i..]), Self::K);
+                i += 8;
+            }
+            (a, b)
+        } else if len >= 4 {
+            // first 4 and last 4 bytes, they overlap for names of 4 – 7 bytes
+            let a = u32::from_le_bytes(bytes[..4].try_into().unwrap()) as u64;
+            let b = u32::from_le_bytes(bytes[len - 4..].try_into().unwrap()) as u64;
+            (a, b)
+        } else if len > 0 {
+            // 1 – 3 bytes: first, middle and last byte
+            let a = bytes[0] as u64 | (bytes[len / 2] as u64) << 8 | (bytes[len - 1] as u64) << 16;
+            (a, 0)
+        } else {
+            (0, 0)
+        };
+        self.0 = Self::folded_multiply(a ^ self.0, b ^ Self::K);
+    }
+}
+
+pub fn hash_analyse(word_1: u64, word_2: u64, rotate: u32, magic_const: u64) -> usize {
+    // reduce overlapping by rotating second word
+    let words = word_1 ^ word_2.rotate_left(rotate);
+    let multiplied_by_magic_constant = words.wrapping_mul(magic_const);
+    //reduce to numbers from 0 to 2_047
+    (multiplied_by_magic_constant as usize) >> (64 - SLOT_BITS)
+}
+
+#[cfg(test)]
+mod hash_tests {
+    use crate::app::{hash, SLOTS};
+
+    #[test]
+    fn test_hash() {
+        assert!(hash(0, 0) < SLOTS);
+        assert!(hash(u64::MAX, 100) < SLOTS);
+        assert!(hash(u64::MAX, 0) < SLOTS);
+    }
+}
+
+#[cfg(test)]
+mod keys_with_hash_test {
+    use crate::app::{key_words, StationName, hash};
+
+    #[test]
+    fn test_hash() {
+        let hash_1 = {
+            let data = b"Bata;15.0\nDurban;12.2\n";
+            let station = StationName { rest: &data[..], len: 4 };
+            let (word1, _) = key_words(&station);
+            hash(word1, station.len)
+        };
+        let hash_2 = {
+            let data = b"Bata;17.0\n";
+            let station = StationName { rest: &data[..], len: 4 };
+            let (word1, _) = key_words(&station);
+            hash(word1, station.len)
+        };
+        assert_eq!(hash_1, hash_2);
+    }
+}
+
+
+pub struct StationTableAnalyse<'a> {
+    pub slots: Box<HugePageAligned<[Slot; SLOTS]>>,
+    pub names: Box<[&'a [u8]; SLOTS]>,
+}
+
+impl <'a> StationTableAnalyse<'a> {
+    pub fn new() -> Self {
+        // allocated, nothing written yet, so no 2 MiB on the stack
+        let mut slots = Box::<HugePageAligned<[Slot; SLOTS]>>::new_uninit();
+        let ptr = slots.as_mut_ptr();
+        // SAFETY: ptr is the allocation of exactly size_of::<HugePageAligned<…>>() bytes, aligned to
+        // 2 MiB, so to a page, as madvise needs; the writes go through raw pointers to the slots
+        // i < SLOTS of it, without a reference to the memory that isn't initialized yet
+        unsafe {
+            // before the first write: the page fault then gets a 2 MiB page
+            #[cfg(target_os = "linux")]
+            if libc::madvise(ptr as *mut libc::c_void, size_of::<HugePageAligned<[Slot; SLOTS]>>(), libc::MADV_HUGEPAGE) != 0 {
+                panic!("madvise MADV_HUGEPAGE failed: {:?}", std::io::Error::last_os_error());
+            }
+            for i in 0..SLOTS {
+                (&raw mut (*ptr).0[i]).write(Slot::default());
+            }
+        }
+        Self {
+            // SAFETY: the loop above wrote all SLOTS slots, and HugePageAligned has nothing else
+            slots: unsafe { slots.assume_init() },
+            // this way it's not created on stack before boxing
+            names: (0..SLOTS).map(|_| &[][..])
+                .collect::<Vec<_>>()
+                .into_boxed_slice()
+                .try_into()
+                .unwrap(),
+        }
+    }
+
+    pub fn get_mut_analyse(&mut self, station_name: StationName<'a>, rotate: u32, magic_const: u64) -> (&mut MeasurementStats, usize, usize) {
+        let key = key(&station_name);
+        let (word_1, word_2) = key_hash_words(key);
+        let mut index = hash_analyse(word_1, word_2, rotate, magic_const);
+        let mut extra_loop = 0;
+        loop {
+            if self.slots.0[index].key == key && (station_name.len <= 32 || self.names[index] == station_name.as_bytes()) {
+                return (&mut self.slots.0[index].stats, index, extra_loop);
+            } else if self.slots.0[index].key == u8x32::splat(0) {
+                self.slots.0[index].key = key;
+                self.names[index] = station_name.as_bytes();
+                return (&mut self.slots.0[index].stats, index, extra_loop);
+            } else {
+                index = (index + 1) & SLOT_MASK;
+                extra_loop += 1;
+            }
+        }
+    }
+}

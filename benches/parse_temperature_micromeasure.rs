@@ -1,8 +1,7 @@
 mod common;
 
 use micromeasure::{benchmark_main, black_box, BenchContext, Throughput};
-use brrr::app::parse_temperature;
-use brrr::{parse_f32, parse_temperature_jon_version};
+use brrr::{parse_f32, parse_temperature, parse_temperature_jon_version};
 
 struct ParserContext {
     data: Vec<Vec<u8>>
